@@ -1,6 +1,6 @@
-const { Router } = require('express');
-const healthService = require('../services/healthService');
-const { healthLogger } = require('../middleware/logger');
+import { Router, Request, Response } from 'express';
+import * as healthService from '../services/healthService';
+import { healthLogger } from '../middleware/logger';
 
 const router = Router();
 
@@ -19,7 +19,7 @@ const router = Router();
  *   responseTime – time taken to build this response (ms)   [Bonus #2]
  *   database     – dependency status                        [Bonus #1]
  */
-router.get('/', healthLogger, async (req, res) => {
+router.get('/', healthLogger, async (_req: Request, res: Response) => {
   const start = process.hrtime.bigint(); // nanosecond precision
 
   const db = await healthService.checkDatabase();
@@ -38,4 +38,4 @@ router.get('/', healthLogger, async (req, res) => {
   });
 });
 
-module.exports = router;
+export default router;

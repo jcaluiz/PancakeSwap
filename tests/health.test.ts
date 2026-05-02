@@ -1,5 +1,6 @@
-const request = require('supertest');
-const app = require('../src/app');
+import request from 'supertest';
+import app from '../src/app';
+import * as healthService from '../src/services/healthService';
 
 describe('GET /api/health', () => {
   it('should return 200 with all required fields when DB is not configured', async () => {
@@ -36,8 +37,6 @@ describe('GET /api/health', () => {
   });
 
   it('should return 503 and status "degraded" when database is down', async () => {
-    // Force the healthService to simulate a DB failure
-    const healthService = require('../src/services/healthService');
     const spy = jest
       .spyOn(healthService, 'checkDatabase')
       .mockResolvedValueOnce({ status: 'down' });

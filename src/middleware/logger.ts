@@ -1,8 +1,10 @@
+import { Request, Response, NextFunction } from 'express';
+
 /**
  * Middleware de logging para requisições ao health check.
  * Bonus #3 – Middleware Logging
  */
-function healthLogger(req, res, next) {
+export function healthLogger(req: Request, res: Response, next: NextFunction): void {
   const start = Date.now();
 
   res.on('finish', () => {
@@ -19,5 +21,3 @@ function healthLogger(req, res, next) {
 
   next();
 }
-
-module.exports = { healthLogger };

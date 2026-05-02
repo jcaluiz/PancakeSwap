@@ -1,5 +1,5 @@
-const express = require('express');
-const healthRouter = require('./routes/health');
+import express, { Request, Response } from 'express';
+import healthRouter from './routes/health';
 
 const app = express();
 
@@ -12,8 +12,8 @@ app.use('/api/health', healthRouter);
 // app.use('/api/users', usersRouter);
 
 // 404 handler – keeps existing routes safe
-app.use((req, res) => {
+app.use((_req: Request, res: Response) => {
   res.status(404).json({ error: 'Not Found' });
 });
 
-module.exports = app;
+export default app;

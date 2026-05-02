@@ -1,3 +1,9 @@
+export type DependencyStatus = 'up' | 'down' | 'not configured';
+
+export interface DatabaseCheckResult {
+  status: DependencyStatus;
+}
+
 /**
  * Simulates a dependency health check (e.g. database ping).
  * Bonus #1 – Dependency Health Check
@@ -10,7 +16,7 @@
  * is expected.  If it is absent the check is skipped and the
  * dependency is reported as "not configured".
  */
-async function checkDatabase() {
+export async function checkDatabase(): Promise<DatabaseCheckResult> {
   if (!process.env.DATABASE_URL) {
     return { status: 'not configured' };
   }
@@ -23,5 +29,3 @@ async function checkDatabase() {
     return { status: 'down' };
   }
 }
-
-module.exports = { checkDatabase };
