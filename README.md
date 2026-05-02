@@ -255,3 +255,4 @@ npm test
 - **`process.hrtime.bigint()`**: usado para medir o tempo de resposta com precisão de nanossegundos, evitando drift de `Date.now()`.
 - **HTTP 503 em estado degradado**: semanticamente correto — o servidor está no ar mas um serviço dependente falhou.
 - **`DATABASE_URL` env var**: a verificação de banco só é executada se a variável estiver definida, tornando o projeto portável sem precisar de banco real durante o desenvolvimento.
+# PancakeSwap
